@@ -1,0 +1,114 @@
+/* Layout & Komponenten. Farben/Schriften kommen aus themes/<name>.css (CSS-Variablen). */
+:root {
+  --bg: #f6f3ee; --card: #fff; --text: #2b2b2b; --muted: #77716a;
+  --accent: #8a6d3b; --accent-text: #fff; --border: #e6e0d6;
+  --yes: #2e7d4f; --no: #b3403a; --open: #c49a2c;
+  --font-heading: Georgia, serif; --font-body: system-ui, sans-serif;
+  --radius: 14px; --shadow: 0 10px 40px rgba(0,0,0,.08);
+  --hero-bg: transparent;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+  font: 16px/1.55 var(--font-body); padding: 24px 16px; }
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; margin: .2em 0 .4em; }
+a { color: var(--accent); }
+code { background: rgba(127,127,127,.12); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+.small { font-size: .85rem; color: var(--muted); }
+.muted { color: var(--muted); }
+
+/* Gästeseite */
+.card { max-width: 640px; margin: 0 auto; background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 40px 32px; border: 1px solid var(--border); }
+.card.center { text-align: center; }
+.hero { text-align: center; padding: 8px 0 24px; background: var(--hero-bg); border-radius: calc(var(--radius) - 4px); }
+.hero-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: calc(var(--radius) - 4px); margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.occasion { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--accent); margin: 0; font-weight: 600; }
+.host { color: var(--muted); font-style: italic; margin: 0; }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; margin: 8px 0 20px; text-align: center; }
+.label { display: block; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; color: var(--muted); }
+.description { text-align: center; font-size: 1.05rem; }
+.greeting { font-size: 1.1rem; margin-top: 28px; }
+.big { font-size: 1.2rem; }
+.rsvp-form h2 { text-align: center; }
+label { display: block; margin: 14px 0; font-size: .9rem; color: var(--muted); }
+input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; font: inherit;
+  color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type=radio] { display: none; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.opt { margin: 0; }
+.opt span { display: block; text-align: center; padding: 16px 10px; border: 2px solid var(--border);
+  border-radius: 10px; cursor: pointer; color: var(--text); font-weight: 600; transition: .15s; }
+.opt span:hover { border-color: var(--accent); }
+.opt.yes input:checked + span { border-color: var(--yes); background: color-mix(in srgb, var(--yes) 12%, transparent); }
+.opt.no input:checked + span { border-color: var(--no); background: color-mix(in srgb, var(--no) 12%, transparent); }
+.if-yes { display: none; }
+form:has(input[value=zugesagt]:checked) .if-yes { display: block; }
+button, .button { display: inline-block; background: var(--accent); color: var(--accent-text); border: 0;
+  border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.rsvp-form button { width: 100%; margin-top: 8px; }
+.button.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+button:hover, .button:hover { filter: brightness(1.08); }
+.notice { background: color-mix(in srgb, var(--open) 15%, transparent); padding: 12px 16px; border-radius: 8px; }
+.flash { max-width: 640px; margin: 0 auto 12px; background: var(--text); color: var(--bg); padding: 4px 16px; border-radius: 8px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #fff; }
+.badge.zugesagt { background: var(--yes); } .badge.abgesagt { background: var(--no); } .badge.offen { background: var(--open); }
+
+/* Admin (neutral, unabhängig vom Theme) */
+body.admin, body.qr-sheet { --bg: #f4f5f7; --card: #fff; --text: #1f2328; --muted: #6a737d; --accent: #2f5bd3;
+  --accent-text: #fff; --border: #e1e4e8; --font-heading: system-ui, sans-serif; --font-body: system-ui, sans-serif;
+  --yes: #2e7d4f; --no: #c2413b; --open: #d39b1a; }
+.admin-wrap { max-width: 1200px; margin: 0 auto; }
+.admin-wrap.narrow { max-width: 420px; padding-top: 60px; }
+.admin-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.admin-head h1 { margin: 0; }
+.admin-head p { margin: 0; }
+.admin-head nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.admin .button { padding: 9px 18px; border-radius: 8px; font-size: .9rem; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.panel h2 { font-size: 1.1rem; margin-top: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; border-top: 4px solid var(--accent); }
+.kpi.yes { border-top-color: var(--yes); } .kpi.no { border-top-color: var(--no); } .kpi.open { border-top-color: var(--open); }
+.kpi span { display: block; color: var(--muted); font-size: .85rem; }
+.kpi strong { font-size: 2rem; }
+.bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.seg { color: #fff; font-size: .8rem; font-weight: 600; display: flex; align-items: center; justify-content: center; min-width: 24px; }
+.seg.yes, .legend i.yes { background: var(--yes); } .seg.no, .legend i.no { background: var(--no); } .seg.open, .legend i.open { background: var(--open); }
+.legend { font-size: .85rem; margin: 8px 0 24px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 12px; }
+.legend i:first-child { margin-left: 0; }
+.table-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.table-tools h2 { margin: 0 auto 0 0; }
+.table-tools input, .table-tools select { width: auto; margin: 0; padding: 7px 10px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--border); padding: 8px; white-space: nowrap; }
+td { border-bottom: 1px solid var(--border); padding: 10px 8px; vertical-align: top; }
+td.msg { max-width: 260px; }
+.actions { white-space: nowrap; }
+.actions form { display: inline; }
+.actions a, button.link { background: none; color: var(--accent); padding: 0 4px; font-size: .85rem; font-weight: 400; border-radius: 0; }
+button.link.danger { color: var(--no); }
+.tag { display: inline-block; font-size: .7rem; background: var(--border); border-radius: 4px; padding: 0 6px; margin-left: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* QR-Druckbogen */
+.qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; max-width: 1000px; margin: 24px auto; }
+.qr-card { background: #fff; border: 1px dashed #bbb; border-radius: 10px; padding: 16px; text-align: center; break-inside: avoid; }
+.qr-card h3 { margin: 4px 0 8px; }
+.qr svg { width: 160px; height: 160px; }
+@media print { .no-print { display: none; } body { padding: 0; background: #fff; } .qr-grid { margin: 0; } }
+@media (max-width: 520px) { .card { padding: 28px 18px; } .choice { grid-template-columns: 1fr; } }
+
+/* Firebase-Variante: Druckbogen aus dem Dashboard */
+.print-only { display: none; }
+.center { text-align: center; }
+@media print {
+  body.admin { padding: 0; background: #fff; }
+  body.admin #app { display: none; }
+  body.admin .print-only { display: grid; }
+}

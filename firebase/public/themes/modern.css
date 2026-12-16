@@ -1,0 +1,10 @@
+/* Modern: dunkel, klare Sans-Serif – z.B. Firmenfeier, Launch-Event */
+:root {
+  --bg: #0f1115; --card: #181b22; --text: #eef0f4; --muted: #9aa3b2;
+  --accent: #5b8cff; --accent-text: #fff; --border: #2a2f3a;
+  --yes: #3fb27f; --no: #e5534b; --open: #d4a72c;
+  --font-heading: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --radius: 18px; --shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.hero h1 { font-weight: 800; letter-spacing: -.02em; }

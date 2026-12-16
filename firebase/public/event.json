@@ -1,0 +1,53 @@
+{
+  "_hinweis": "Steuert Anlass, Texte und Design. 'id' für jedes neue Event ändern (z.B. hochzeit-2027) – Antworten werden pro id getrennt gespeichert.",
+  "id": "sommerfest-2027",
+  "theme": "elegant",
+  "colors": {
+    "accent": "",
+    "bg": "",
+    "text": ""
+  },
+  "event": {
+    "occasion": "Sommerfest",
+    "title": "Wir feiern den Sommer!",
+    "host": "Familie Muster",
+    "date": "2027-07-10",
+    "time": "18:00 Uhr",
+    "location": "Gartenhaus am See",
+    "address": "Seestraße 1, 12345 Musterstadt",
+    "map_url": "https://www.openstreetmap.org/search?query=Seestra%C3%9Fe%201%2012345%20Musterstadt",
+    "description": "Wir laden euch herzlich zu einem entspannten Abend mit Grill, Musik und guten Gesprächen ein.",
+    "dress_code": "Sommerlich-leger",
+    "image": ""
+  },
+  "rsvp": {
+    "deadline": "2027-06-20",
+    "open_invitation": true,
+    "max_persons_default": 2,
+    "ask_dietary": true,
+    "ask_message": true,
+    "allow_changes": true
+  },
+  "texts": {
+    "greeting": "Liebe/r {name},",
+    "greeting_open": "Hallo!",
+    "question": "Bist du dabei?",
+    "yes": "Ja, ich komme gerne",
+    "no": "Leider kann ich nicht",
+    "persons": "Anzahl Personen (inkl. dir)",
+    "name": "Dein Name",
+    "email": "E-Mail (optional)",
+    "dietary": "Unverträglichkeiten / Ernährung",
+    "message": "Nachricht an die Gastgeber",
+    "submit": "Antwort senden",
+    "deadline_note": "Bitte antworte bis",
+    "deadline_over": "Die Anmeldefrist ist leider abgelaufen.",
+    "thanks_yes": "Schön, dass du dabei bist! Wir freuen uns auf dich.",
+    "thanks_no": "Schade, dass du nicht kommen kannst – danke für die Rückmeldung!",
+    "change_answer": "Antwort ändern",
+    "current_answer": "Deine aktuelle Antwort",
+    "closed": "Bitte nutze den persönlichen Link bzw. QR-Code aus deiner Einladung.",
+    "err_choose": "Bitte wähle Zu- oder Absage.",
+    "err_name": "Bitte gib deinen Namen an."
+  }
+}

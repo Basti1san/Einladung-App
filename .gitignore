@@ -3,3 +3,8 @@ __pycache__/
 data/
 qr-codes/
 *.zip
+
+# Firebase
+firebase/.firebase/
+firebase-debug.log
+firestore-debug.log

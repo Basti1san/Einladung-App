@@ -1,5 +1,9 @@
 # Einladungs-Kit (QR-Code → Webseite → Zu-/Absage → Dashboard & Excel)
 
+> **Zwei Varianten:** Dieser Ordner enthält die Python/Flask-Version (eigener Server).
+> Im Ordner [`firebase/`](firebase/README.md) liegt dieselbe App **ohne eigenen Server** auf
+> Firebase (Hosting + Firestore). Dort genügt zum Veröffentlichen `firebase deploy`. **Empfohlen.**
+
 Eine wiederverwendbare Vorlage für Einladungen aller Art. **Der Code bleibt immer gleich**,
 pro Anlass änderst du nur:
 
