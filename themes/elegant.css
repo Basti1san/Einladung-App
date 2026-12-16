@@ -1,0 +1,10 @@
+/* Elegant: Creme & Gold, Serifenschrift – z.B. Hochzeit, Jubiläum */
+:root {
+  --bg: #f4efe6; --card: #fffdf9; --text: #3a332b; --muted: #8b8172;
+  --accent: #a8843f; --accent-text: #fff; --border: #e8dfcf;
+  --font-heading: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: Georgia, "Times New Roman", serif;
+  --radius: 4px;
+}
+.hero h1 { font-weight: 400; font-style: italic; }
+.card { border-top: 6px double var(--accent); }

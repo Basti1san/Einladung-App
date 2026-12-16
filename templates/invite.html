@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="card">
+  {% include "_event_header.html" %}
+
+  <section class="rsvp">
+    <p class="greeting">
+      {% if guest %}{{ t.greeting | replace("{name}", guest.name) }}{% else %}{{ t.greeting_open }}{% endif %}
+    </p>
+
+    {% if guest and guest.status != "offen" %}
+      <p class="current">{{ t.current_answer }}:
+        <strong class="badge {{ guest.status }}">{{ guest.status }}</strong>
+        {% if guest.status == "zugesagt" %}({{ guest.persons }} Pers.){% endif %}</p>
+    {% endif %}
+
+    {% if deadline_passed or locked %}
+      <p class="notice">{{ t.deadline_over if deadline_passed else "" }}</p>
+    {% else %}
+    <form method="post" class="rsvp-form">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <h2>{{ t.question }}</h2>
+
+      {% if not guest %}
+        <label>{{ t.name }}<input name="name" required value="{{ form.get('name','') }}" autocomplete="name"></label>
+        <label>{{ t.email }}<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email"></label>
+      {% endif %}
+
+      <div class="choice">
+        <label class="opt yes"><input type="radio" name="status" value="zugesagt" required
+          {% if form.status == 'zugesagt' %}checked{% endif %}><span>{{ t.yes }}</span></label>
+        <label class="opt no"><input type="radio" name="status" value="abgesagt"
+          {% if form.status == 'abgesagt' %}checked{% endif %}><span>{{ t.no }}</span></label>
+      </div>
+
+      <div class="if-yes">
+        {% if max_persons > 1 %}
+        <label>{{ t.persons }}
+          <select name="persons">
+            {% for n in range(1, max_persons + 1) %}
+              <option value="{{ n }}" {% if (form.persons or 1)|int == n %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% else %}<input type="hidden" name="persons" value="1">{% endif %}
+        {% if cfg.rsvp.ask_dietary %}
+          <label>{{ t.dietary }}<input name="dietary" value="{{ form.dietary or '' }}"></label>
+        {% endif %}
+      </div>
+
+      {% if cfg.rsvp.ask_message %}
+        <label>{{ t.message }}<textarea name="message" rows="3">{{ form.message or '' }}</textarea></label>
+      {% endif %}
+
+      <button type="submit">{{ t.submit }}</button>
+      {% if cfg.rsvp.deadline %}<p class="small">{{ t.deadline_note }} {{ fmt_date(cfg.rsvp.deadline) }}.</p>{% endif %}
+    </form>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

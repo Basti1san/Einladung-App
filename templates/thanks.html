@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="card center">
+  <p class="occasion">{{ ev.occasion }}</p>
+  <h1>{{ "Danke, " ~ guest.name ~ "!" }}</h1>
+  <p class="big">{{ t.thanks_yes if guest.status == "zugesagt" else t.thanks_no }}</p>
+  {% if guest.status == "zugesagt" %}
+    <section class="details">
+      <div><span class="label">Wann</span><strong>{{ fmt_date(ev.date) }}</strong><br>{{ ev.time }}</div>
+      <div><span class="label">Wo</span><strong>{{ ev.location }}</strong><br>{{ ev.address }}</div>
+      <div><span class="label">Personen</span><strong>{{ guest.persons }}</strong></div>
+    </section>
+  {% endif %}
+  {% if cfg.rsvp.allow_changes and not deadline_passed %}
+    <p><a class="button ghost" href="{{ url_for('invite', token=guest.token) }}">{{ t.change_answer }}</a></p>
+    <p class="small">Tipp: Speichere dir diese Seite als Lesezeichen, um deine Antwort später zu ändern.</p>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,13 @@
+<header class="hero">
+  {% if ev.image %}<img class="hero-img" src="{{ ev.image }}" alt="">{% endif %}
+  <p class="occasion">{{ ev.occasion }}</p>
+  <h1>{{ ev.title }}</h1>
+  {% if ev.host %}<p class="host">{{ ev.host }}</p>{% endif %}
+</header>
+<section class="details">
+  <div><span class="label">Wann</span><strong>{{ fmt_date(ev.date) }}</strong>{% if ev.time %}<br>{{ ev.time }}{% endif %}</div>
+  <div><span class="label">Wo</span><strong>{{ ev.location }}</strong>{% if ev.address %}<br>
+    {% if ev.map_url %}<a href="{{ ev.map_url }}" target="_blank" rel="noopener">{{ ev.address }}</a>{% else %}{{ ev.address }}{% endif %}{% endif %}</div>
+  {% if ev.dress_code %}<div><span class="label">Dresscode</span><strong>{{ ev.dress_code }}</strong></div>{% endif %}
+</section>
+{% if ev.description %}<p class="description">{{ ev.description }}</p>{% endif %}

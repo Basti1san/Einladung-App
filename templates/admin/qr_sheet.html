@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}QR-Codes – {{ ev.occasion }}{% endblock %}
+{% block bodyclass %}qr-sheet{% endblock %}
+{% block body %}
+<div class="no-print admin-wrap">
+  <p><a href="{{ url_for('dashboard') }}">← Dashboard</a></p>
+  <h1>QR-Druckbogen</h1>
+  <p class="muted">Mit Strg/Cmd + P drucken oder als PDF speichern. Die QR-Codes zeigen auf <code>{{ base }}</code>
+    – vor dem Druck <code>base_url</code> in der Konfiguration auf die öffentliche Adresse setzen!</p>
+  <button onclick="print()">Drucken</button>
+</div>
+<div class="qr-grid">
+  {% if open_qr %}
+  <div class="qr-card">
+    <p class="occasion">{{ ev.occasion }}</p>
+    <h3>{{ ev.title }}</h3>
+    <div class="qr">{{ open_qr|safe }}</div>
+    <p class="small">Allgemeine Einladung · {{ fmt_date(ev.date) }}</p>
+  </div>
+  {% endif %}
+  {% for c in cards %}
+  <div class="qr-card">
+    <p class="occasion">{{ ev.occasion }}</p>
+    <h3>{{ c.guest.name }}</h3>
+    <div class="qr">{{ c.svg|safe }}</div>
+    <p class="small">Scannen &amp; antworten · {{ fmt_date(ev.date) }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin – Anmeldung{% endblock %}
+{% block bodyclass %}admin{% endblock %}
+{% block body %}
+<main class="admin-wrap narrow">
+  <h1>Admin-Bereich</h1>
+  {% if no_password %}
+    <p class="notice">Kein Passwort gesetzt. Bitte <code>admin_password</code> in <code>config/event.json</code>
+      oder die Umgebungsvariable <code>ADMIN_PASSWORD</code> setzen.</p>
+  {% else %}
+  <form method="post" class="panel">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Passwort<input type="password" name="password" autofocus required></label>
+    <button>Anmelden</button>
+  </form>
+  {% endif %}
+</main>
+{% endblock %}

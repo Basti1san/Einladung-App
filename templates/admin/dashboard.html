@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – {{ ev.occasion }}{% endblock %}
+{% block bodyclass %}admin{% endblock %}
+{% block body %}
+<main class="admin-wrap">
+  <header class="admin-head">
+    <div>
+      <p class="muted">{{ ev.occasion }} · {{ fmt_date(ev.date) }}</p>
+      <h1>{{ ev.title }}</h1>
+    </div>
+    <nav>
+      <a class="button" href="{{ url_for('export_xlsx') }}">Excel-Export</a>
+      <a class="button ghost" href="{{ url_for('export_csv') }}">CSV</a>
+      <a class="button ghost" href="{{ url_for('qr_sheet') }}">QR-Druckbogen</a>
+      <a class="button ghost" href="{{ url_for('index') }}" target="_blank">Einladung ansehen</a>
+      <a class="muted" href="{{ url_for('admin_logout') }}">Abmelden</a>
+    </nav>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi yes"><span>Zugesagt</span><strong>{{ s.yes }}</strong></div>
+    <div class="kpi no"><span>Abgesagt</span><strong>{{ s.no }}</strong></div>
+    <div class="kpi open"><span>Offen</span><strong>{{ s.open }}</strong></div>
+    <div class="kpi"><span>Personen kommen</span><strong>{{ s.persons }}</strong></div>
+    <div class="kpi"><span>Rücklauf</span><strong>{{ s.answered_pct }} %</strong></div>
+  </section>
+
+  {% if s.total %}
+  <div class="bar" role="img" aria-label="{{ s.yes }} zugesagt, {{ s.no }} abgesagt, {{ s.open }} offen">
+    {% for key, n in [("yes", s.yes), ("no", s.no), ("open", s.open)] if n %}
+      <div class="seg {{ key }}" style="flex:{{ n }}">{{ n }}</div>
+    {% endfor %}
+  </div>
+  <p class="legend"><i class="yes"></i>Zugesagt <i class="no"></i>Abgesagt <i class="open"></i>Offen
+    <span class="muted">· {{ s.total }} Einladungen</span></p>
+  {% endif %}
+
+  <section class="panel">
+    <div class="table-tools">
+      <h2>Gäste</h2>
+      <input id="q" type="search" placeholder="Suchen …">
+      <select id="f">
+        <option value="">Alle</option><option>zugesagt</option><option>abgesagt</option><option>offen</option>
+      </select>
+    </div>
+    <div class="table-scroll">
+    <table id="guests">
+      <thead><tr><th>Name</th><th>Gruppe</th><th>Status</th><th>Pers.</th><th>Ernährung</th><th>Nachricht</th><th>Antwort</th><th></th></tr></thead>
+      <tbody>
+      {% for g in guests %}
+        <tr data-status="{{ g.status }}">
+          <td><strong>{{ g.name }}</strong>{% if g.email %}<br><span class="muted">{{ g.email }}</span>{% endif %}
+            {% if g.source == "offen" %}<span class="tag">über allg. Link</span>{% endif %}</td>
+          <td>{{ g.group_name }}</td>
+          <td><span class="badge {{ g.status }}">{{ g.status }}</span></td>
+          <td>{{ g.persons if g.status == "zugesagt" else "–" }}<span class="muted"> / {{ g.max_persons }}</span></td>
+          <td>{{ g.dietary }}</td>
+          <td class="msg">{{ g.message }}</td>
+          <td class="muted">{{ (g.responded_at or "")[:16]|replace("T", " ") }}</td>
+          <td class="actions">
+            <button type="button" class="link" data-copy="{{ base }}/i/{{ g.token }}">Link kopieren</button>
+            <a href="{{ url_for('qr_guest_png', token=g.token) }}">QR</a>
+            <form method="post" action="{{ url_for('admin_reset', token=g.token) }}">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link">Zurücksetzen</button></form>
+            <form method="post" action="{{ url_for('admin_delete', token=g.token) }}" onsubmit="return confirm('{{ g.name }} wirklich löschen?')">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link danger">Löschen</button></form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="muted">Noch keine Gäste – unten hinzufügen oder CSV importieren.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <form method="post" action="{{ url_for('admin_add_guest') }}" class="panel">
+      <h2>Gast hinzufügen</h2>
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label>Name<input name="name" required></label>
+      <label>E-Mail<input name="email" type="email"></label>
+      <div class="row">
+        <label>Gruppe<input name="group_name" placeholder="z.B. Familie"></label>
+        <label>Max. Personen<input name="max_persons" type="number" min="1" value="{{ cfg.rsvp.max_persons_default }}"></label>
+      </div>
+      <button>Hinzufügen</button>
+    </form>
+    <form method="post" action="{{ url_for('admin_import') }}" enctype="multipart/form-data" class="panel">
+      <h2>Gästeliste importieren</h2>
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <p class="muted">CSV (aus Excel „Speichern unter → CSV“) mit den Spalten
+        <code>name;email;gruppe;personen</code>. Nur <code>name</code> ist Pflicht.</p>
+      <input type="file" name="file" accept=".csv,text/csv" required>
+      <button>Importieren</button>
+    </form>
+  </section>
+</main>
+<script>
+  const q = document.getElementById('q'), f = document.getElementById('f');
+  function filter() {
+    const term = q.value.toLowerCase();
+    document.querySelectorAll('#guests tbody tr[data-status]').forEach(tr => {
+      tr.hidden = (f.value && tr.dataset.status !== f.value) || !tr.textContent.toLowerCase().includes(term);
+    });
+  }
+  q.addEventListener('input', filter); f.addEventListener('change', filter);
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Kopiert ✓'; }
+    catch { prompt('Link:', b.dataset.copy); }
+  }));
+</script>
+{% endblock %}

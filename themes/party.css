@@ -1,0 +1,14 @@
+/* Party: bunt & verspielt – z.B. Geburtstag, Sommerfest */
+:root {
+  --bg: linear-gradient(135deg, #ffd6e8, #d6e4ff 50%, #d9ffe9);
+  --card: #ffffff; --text: #2a2140; --muted: #7a6e92;
+  --accent: #e0357a; --accent-text: #fff; --border: #efe6f7;
+  --font-heading: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Trebuchet MS", system-ui, sans-serif;
+  --radius: 28px;
+  --hero-bg: radial-gradient(circle at 20% 20%, #fff3b0 0 8%, transparent 9%),
+             radial-gradient(circle at 85% 30%, #c8f7dc 0 6%, transparent 7%),
+             radial-gradient(circle at 70% 85%, #ffd1e6 0 7%, transparent 8%);
+}
+body.guest { background: var(--bg); background-attachment: fixed; }
+.hero h1 { color: var(--accent); }

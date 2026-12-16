@@ -1,0 +1,54 @@
+{
+  "_hinweis": "Diese Datei steuert Anlass, Texte und Design. Nach dem Speichern einfach Seite neu laden.",
+  "base_url": "",
+  "admin_password": "bitte-aendern",
+  "theme": "party",
+  "colors": {
+    "accent": "",
+    "bg": "",
+    "text": ""
+  },
+  "event": {
+    "occasion": "Geburtstag",
+    "title": "Max wird 40!",
+    "host": "Max",
+    "date": "2027-03-13",
+    "time": "19:30 Uhr",
+    "location": "Bar Zentral",
+    "address": "Hauptstraße 10, 12345 Musterstadt",
+    "map_url": "https://www.openstreetmap.org/search?query=Seestra%C3%9Fe%201%2012345%20Musterstadt",
+    "description": "Lasst uns die 40 gebührend feiern – Essen und Getränke gehen auf mich!",
+    "dress_code": "Bunt!",
+    "image": ""
+  },
+  "rsvp": {
+    "deadline": "2027-06-20",
+    "open_invitation": true,
+    "max_persons_default": 2,
+    "ask_dietary": true,
+    "ask_message": true,
+    "allow_changes": true
+  },
+  "texts": {
+    "greeting": "Liebe/r {name},",
+    "greeting_open": "Hallo!",
+    "question": "Bist du dabei?",
+    "yes": "Bin dabei! 🎉",
+    "no": "Kann leider nicht",
+    "persons": "Anzahl Personen (inkl. dir)",
+    "name": "Dein Name",
+    "email": "E-Mail (optional)",
+    "dietary": "Unverträglichkeiten / Ernährung",
+    "message": "Nachricht an die Gastgeber",
+    "submit": "Antwort senden",
+    "deadline_note": "Bitte antworte bis",
+    "deadline_over": "Die Anmeldefrist ist leider abgelaufen.",
+    "thanks_yes": "Schön, dass du dabei bist! Wir freuen uns auf dich.",
+    "thanks_no": "Schade, dass du nicht kommen kannst – danke für die Rückmeldung!",
+    "change_answer": "Antwort ändern",
+    "current_answer": "Deine aktuelle Antwort",
+    "closed": "Bitte nutze den persönlichen Link bzw. QR-Code aus deiner Einladung.",
+    "err_choose": "Bitte wähle Zu- oder Absage.",
+    "err_name": "Bitte gib deinen Namen an."
+  }
+}

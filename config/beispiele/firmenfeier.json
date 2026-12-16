@@ -1,0 +1,54 @@
+{
+  "_hinweis": "Diese Datei steuert Anlass, Texte und Design. Nach dem Speichern einfach Seite neu laden.",
+  "base_url": "",
+  "admin_password": "bitte-aendern",
+  "theme": "modern",
+  "colors": {
+    "accent": "",
+    "bg": "",
+    "text": ""
+  },
+  "event": {
+    "occasion": "Weihnachtsfeier",
+    "title": "Jahresabschluss 2027",
+    "host": "Ihr Team der Muster GmbH",
+    "date": "2027-12-10",
+    "time": "18:00 Uhr",
+    "location": "Eventloft",
+    "address": "Industriestraße 5, 12345 Musterstadt",
+    "map_url": "https://www.openstreetmap.org/search?query=Seestra%C3%9Fe%201%2012345%20Musterstadt",
+    "description": "Zum Jahresabschluss laden wir Sie herzlich zu unserer Weihnachtsfeier ein.",
+    "dress_code": "Business casual",
+    "image": ""
+  },
+  "rsvp": {
+    "deadline": "2027-06-20",
+    "open_invitation": false,
+    "max_persons_default": 1,
+    "ask_dietary": true,
+    "ask_message": true,
+    "allow_changes": true
+  },
+  "texts": {
+    "greeting": "Liebe/r {name},",
+    "greeting_open": "Hallo!",
+    "question": "Nehmen Sie teil?",
+    "yes": "Ja, ich nehme teil",
+    "no": "Nein, leider nicht",
+    "persons": "Anzahl Personen",
+    "name": "Ihr Name",
+    "email": "E-Mail",
+    "dietary": "Unverträglichkeiten / Ernährung",
+    "message": "Anmerkungen",
+    "submit": "Antwort senden",
+    "deadline_note": "Bitte antworten Sie bis",
+    "deadline_over": "Die Anmeldefrist ist leider abgelaufen.",
+    "thanks_yes": "Vielen Dank für Ihre Zusage!",
+    "thanks_no": "Vielen Dank für Ihre Rückmeldung.",
+    "change_answer": "Antwort ändern",
+    "current_answer": "Deine aktuelle Antwort",
+    "closed": "Bitte nutzen Sie den persönlichen Link aus Ihrer Einladung.",
+    "err_choose": "Bitte wähle Zu- oder Absage.",
+    "err_name": "Bitte gib deinen Namen an."
+  }
+}
